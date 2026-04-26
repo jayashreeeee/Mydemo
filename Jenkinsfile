@@ -20,5 +20,13 @@ pipeline {
                 sh 'mvn test'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                cp target/*.war /opt/homebrew/opt/tomcat/libexec/webapps/
+                '''
+            }
+        }
     }
 }
